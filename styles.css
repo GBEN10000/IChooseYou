@@ -1,0 +1,155 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #222;
+}
+
+/* Header */
+
+header {
+    background-color: #e3350d;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header p {
+    margin-bottom: 0;
+}
+
+/* Main */
+
+main {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* Sections */
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+h2 {
+    color: #e3350d;
+}
+
+/* Form */
+
+form {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #ffcb05;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #e6b800;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Pokémon result */
+
+#pokemon-result {
+    text-align: center;
+}
+
+.pokemon-card img {
+    width: 150px;
+}
+
+.pokemon-card h3 {
+    text-transform: capitalize;
+    color: #3b4cca;
+}
+
+/* Saved Pokémon */
+
+.saved-pokemon {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.saved-pokemon img {
+    width: 80px;
+}
+
+.saved-pokemon div:nth-child(2) {
+    flex: 1;
+}
+
+.saved-pokemon h3 {
+    margin: 0;
+    text-transform: capitalize;
+    color: #3b4cca;
+}
+
+.actions {
+    display: flex;
+    gap: 5px;
+}
+
+.actions button:first-child {
+    background-color: #ffcb05;
+}
+
+.actions button:last-child {
+    background-color: #e3350d;
+    color: white;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    form {
+        flex-direction: column;
+    }
+
+    .saved-pokemon {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .actions {
+        width: 100%;
+        justify-content: center;
+    }
+}

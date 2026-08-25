@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pokémon CRUD</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Pokémon CRUD</h1>
+        <p>Gotta catch 'em all!</p>
+    </header>
+
+    <main>
+
+        <!-- GET -->
+        <section aria-labelledby="search-heading">
+
+            <h2 id="search-heading">Search Pokémon</h2>
+
+            <form id="search-form">
+
+                <label for="pokemon-name">
+                    Pokémon Name
+                </label>
+
+                <input
+                    type="text"
+                    id="pokemon-name"
+                    placeholder="e.g. pikachu"
+                    required
+                >
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- API RESULT -->
+        <section aria-labelledby="result-heading">
+
+            <h2 id="result-heading">Pokémon Details</h2>
+
+            <div id="pokemon-result">
+                <p>Search for a Pokémon.</p>
+            </div>
+
+        </section>
+
+
+        <!-- POST -->
+        <section aria-labelledby="add-heading">
+
+            <h2 id="add-heading">Add Pokémon</h2>
+
+            <button id="add-button" disabled>
+                Add to My Pokémon
+            </button>
+
+        </section>
+
+
+        <!-- CRUD DATA -->
+        <section aria-labelledby="list-heading">
+
+            <h2 id="list-heading">My Pokémon</h2>
+
+            <div id="pokemon-list">
+                <p>No Pokémon added yet.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
