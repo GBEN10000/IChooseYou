@@ -1,8 +1,25 @@
+// ========================================
+// DOM Elements
+// ========================================
+
 const searchForm = document.querySelector("#search-form");
 const pokemonNameInput = document.querySelector("#pokemon-name");
 const pokemonResult = document.querySelector("#pokemon-result");
 const addButton = document.querySelector("#add-button");
 const pokemonList = document.querySelector("#pokemon-list");
+
+
+// ========================================
+// Sounds
+// ========================================
+
+const searchSound = new Audio("sounds/add.mpeg");
+const addSound = new Audio("sounds/search.mpeg");
+
+
+// ========================================
+// Variables
+// ========================================
 
 let selectedPokemon = null;
 
@@ -11,9 +28,9 @@ let myPokemon = JSON.parse(
 ) || [];
 
 
-// ==============================
-// GET - Fetch Pokémon from API
-// ==============================
+// ========================================
+// GET - Search Pokémon
+// ========================================
 
 searchForm.addEventListener("submit", async function (event) {
 
@@ -27,7 +44,9 @@ searchForm.addEventListener("submit", async function (event) {
         return;
     }
 
-    pokemonResult.innerHTML = "<p>Loading...</p>";
+    pokemonResult.innerHTML = `
+        <p>Loading...</p>
+    `;
 
     addButton.disabled = true;
 
@@ -43,41 +62,69 @@ searchForm.addEventListener("submit", async function (event) {
 
         const pokemon = await response.json();
 
+
+        // Store the required Pokémon information
+
         selectedPokemon = {
+
             id: pokemon.id,
+
             name: pokemon.name,
+
             image: pokemon.sprites.front_default,
+
             height: pokemon.height,
+
             weight: pokemon.weight,
+
             type: pokemon.types[0].type.name
         };
 
+
+        // Display Pokémon
+
         displayPokemon(selectedPokemon);
+
+
+        // Play search sound
+
+        searchSound.currentTime = 0;
+        searchSound.play();
+
+
+        // Enable Add button
 
         addButton.disabled = false;
 
-    } catch (error) {
+    }
+
+    catch (error) {
 
         pokemonResult.innerHTML = `
             <p>${error.message}</p>
         `;
 
         selectedPokemon = null;
+
+        addButton.disabled = true;
     }
 
 });
 
 
-// ==============================
-// Display searched Pokémon
-// ==============================
+// ========================================
+// Display Pokémon Details
+// ========================================
 
 function displayPokemon(pokemon) {
 
     pokemonResult.innerHTML = `
+
         <article class="pokemon-card">
 
-            <h3>${pokemon.name}</h3>
+            <h3>
+                ${pokemon.name}
+            </h3>
 
             <img
                 src="${pokemon.image}"
@@ -100,45 +147,68 @@ function displayPokemon(pokemon) {
             </p>
 
         </article>
+
     `;
 }
 
 
-// ==============================
-// POST - Add Pokémon
-// ==============================
+// ========================================
+// POST - Add Pokémon to Favorites
+// ========================================
 
 addButton.addEventListener("click", function () {
+
+    // Make sure a Pokémon has been selected
 
     if (!selectedPokemon) {
         return;
     }
 
+
+    // Check whether Pokémon already exists
+
     const alreadyExists = myPokemon.some(
         pokemon => pokemon.id === selectedPokemon.id
     );
 
+
     if (alreadyExists) {
 
-        alert("This Pokémon is already added.");
+        alert("This Pokémon is already in your favorites.");
 
         return;
     }
 
+
+    // Add Pokémon
+
     myPokemon.push(selectedPokemon);
+
+
+    // Save to localStorage
 
     savePokemon();
 
+
+    // Update the displayed list
+
     displayPokemonList();
 
-    alert("Pokémon added successfully!");
+
+    // Play add sound
+
+    addSound.currentTime = 0;
+    addSound.play();
+
+
+    alert("Pokémon added to favorites!");
 
 });
 
 
-// ==============================
-// PUT - Update Pokémon
-// ==============================
+// ========================================
+// PUT - Edit Pokémon
+// ========================================
 
 function editPokemon(id) {
 
@@ -146,56 +216,86 @@ function editPokemon(id) {
         pokemon => pokemon.id === id
     );
 
+
     if (!pokemon) {
         return;
     }
 
+
+    // Ask user for nickname
+
     const newName = prompt(
-        "Enter a new nickname:",
-        pokemon.name
+        "Enter a nickname:",
+        pokemon.nickname || pokemon.name
     );
+
+
+    // Cancelled or empty input
 
     if (!newName || !newName.trim()) {
         return;
     }
 
+
+    // Update Pokémon
+
     pokemon.nickname = newName.trim();
+
+
+    // Save updated data
 
     savePokemon();
 
+
+    // Refresh list
+
     displayPokemonList();
+
 }
 
 
-// ==============================
-// DELETE - Remove Pokémon
-// ==============================
+// ========================================
+// DELETE - Delete Pokémon
+// ========================================
 
 function deletePokemon(id) {
 
     const confirmed = confirm(
-        "Are you sure you want to delete this Pokémon?"
+        "Are you sure you want to remove this Pokémon?"
     );
+
 
     if (!confirmed) {
         return;
     }
 
+
+    // Remove Pokémon
+
     myPokemon = myPokemon.filter(
         pokemon => pokemon.id !== id
     );
 
+
+    // Save updated list
+
     savePokemon();
 
+
+    // Refresh list
+
     displayPokemonList();
+
 }
 
 
-// ==============================
-// Display saved Pokémon
-// ==============================
+// ========================================
+// Display Favorite Pokémon
+// ========================================
 
 function displayPokemonList() {
+
+    // No Pokémon
 
     if (myPokemon.length === 0) {
 
@@ -206,16 +306,21 @@ function displayPokemonList() {
         return;
     }
 
+
+    // Create HTML for every Pokémon
+
     pokemonList.innerHTML = myPokemon
-        .map(pokemon => {
+        .map(function (pokemon) {
 
             return `
+
                 <article class="saved-pokemon">
 
                     <img
                         src="${pokemon.image}"
                         alt="${pokemon.name}"
                     >
+
 
                     <div>
 
@@ -235,15 +340,19 @@ function displayPokemonList() {
 
                     </div>
 
+
                     <div class="actions">
 
                         <button
+                            type="button"
                             onclick="editPokemon(${pokemon.id})"
                         >
                             Edit
                         </button>
 
+
                         <button
+                            type="button"
                             onclick="deletePokemon(${pokemon.id})"
                         >
                             Delete
@@ -252,16 +361,18 @@ function displayPokemonList() {
                     </div>
 
                 </article>
+
             `;
 
         })
         .join("");
+
 }
 
 
-// ==============================
-// Save data to localStorage
-// ==============================
+// ========================================
+// Save Pokémon to localStorage
+// ========================================
 
 function savePokemon() {
 
@@ -269,11 +380,12 @@ function savePokemon() {
         "myPokemon",
         JSON.stringify(myPokemon)
     );
+
 }
 
 
-// ==============================
-// Load saved Pokémon
-// ==============================
+// ========================================
+// Load Pokémon when page opens
+// ========================================
 
 displayPokemonList();
